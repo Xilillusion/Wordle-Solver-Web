@@ -5,6 +5,7 @@ const treeDirectory = new URL("./trees/", document.currentScript.src);
 
 const solverSelect = document.querySelector("#solver");
 const submitButton = document.querySelector("#submit");
+const restartButton = document.querySelector("#restart");
 const attemptLabel = document.querySelector("#attempt");
 const guessContainer = document.querySelector("#guess");
 const statusLabel = document.querySelector("#status");
@@ -199,6 +200,7 @@ async function startGame() {
     attempt = 1;
     finished = false;
     renderCurrentNode();
+    restartButton.disabled = false;
     setStatus("");
   } catch (error) {
     if (loadId === modelLoadId) {
@@ -248,4 +250,5 @@ function submitFeedback() {
 guessContainer.addEventListener("click", cycleTileColor);
 solverSelect.addEventListener("change", startGame);
 submitButton.addEventListener("click", submitFeedback);
+restartButton.addEventListener("click", startGame);
 initializeModels();

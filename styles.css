@@ -105,6 +105,28 @@ select:focus-visible {
   color: #fff;
 }
 
+.game-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.restart {
+  margin-top: 22px;
+  border-color: #dce3df;
+  background: #fff;
+  color: #42534a;
+}
+
+.restart:not(:disabled):hover {
+  background: #f0f7f3;
+}
+
+.restart:disabled {
+  background: #e7ebe9;
+  color: #8b9690;
+  cursor: not-allowed;
+}
+
 .submit:not(:disabled):hover {
   background: #106c49;
 }
@@ -206,7 +228,7 @@ select:focus-visible {
 }
 
 .submit {
-  width: 100%;
+  flex: 1;
   margin-top: 22px;
 }
 
